@@ -1,0 +1,100 @@
+{
+  "core_bytes": 2033,
+  "reference_byte_roundtrips": 65793,
+  "cli_text_roundtrips": 6,
+  "horn_models": 128,
+  "maximum_chain": 64,
+  "sat_exhaustive_models": 512,
+  "sat_status": {
+    "sat": 95,
+    "unsat": 417
+  },
+  "sat_bound_cases": 2,
+  "graph_models": 128,
+  "rejected_inputs": [
+    {
+      "mode": "infer",
+      "input": "[[true],[]]",
+      "input_len": 11,
+      "returncode": 1,
+      "stderr": "AssertionError"
+    },
+    {
+      "mode": "infer",
+      "input": "[[],[[[64],0]]]",
+      "input_len": 15,
+      "returncode": 1,
+      "stderr": "AssertionError"
+    },
+    {
+      "mode": "sat",
+      "input": "[13,[]]",
+      "input_len": 7,
+      "returncode": 1,
+      "stderr": "AssertionError"
+    },
+    {
+      "mode": "sat",
+      "input": "[2,[[0]]]",
+      "input_len": 9,
+      "returncode": 1,
+      "stderr": "AssertionError"
+    },
+    {
+      "mode": "route",
+      "input": "[0,64,[]]",
+      "input_len": 9,
+      "returncode": 1,
+      "stderr": "AssertionError"
+    },
+    {
+      "mode": "route",
+      "input": "[0,1,[[0,1,2]]]",
+      "input_len": 15,
+      "returncode": 1,
+      "stderr": "AssertionError"
+    },
+    {
+      "mode": "sat",
+      "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "input_len": 4097,
+      "returncode": 1,
+      "stderr": "AssertionError"
+    },
+    {
+      "mode": "unknown",
+      "input": "[]",
+      "input_len": 2,
+      "returncode": 1,
+      "stderr": "AssertionError"
+    }
+  ],
+  "shutdown_tests": [
+    {
+      "signal": "SIGTERM",
+      "returncode": -15,
+      "no_children_at_check": true,
+      "no_files_created": true
+    },
+    {
+      "signal": "SIGKILL",
+      "returncode": -9,
+      "no_children_at_check": true,
+      "no_files_created": true
+    }
+  ],
+  "runtime_trace": {
+    "status": "not verified",
+    "reason": "strace: test_ptrace_get_syscall_info: PTRACE_TRACEME: Operation not permitted\nstrace: ptrace(PTRACE_TRACEME, ...): Operation not permitted\nstrace: PTRACE_SETOPTIONS: Operation not permitted\nstrace: cleanup: waitpid(-1, __WALL): No child processes\n",
+    "trace_bytes": 0,
+    "direct_sat_example_passed": true
+  },
+  "counterexamples": [
+    "Horn closure is restricted to positive propositional rules; does not model arbitrary knowledge or consciousness.",
+    "CNF bound 12 variables and 64 clauses; larger general reasoning is not implemented.",
+    "Graph reasoning is over explicit abstract edges, not open world perception or real-world actions.",
+    "No process can guarantee exit while blocked in uninterruptible kernel I/O; tested interactive input under Linux.",
+    "A finite prototype cannot prove general intelligence, physical substrate independence, or moral status.",
+    "Network adapter not implemented; net always reports disabled."
+  ]
+}

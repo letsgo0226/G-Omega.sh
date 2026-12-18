@@ -1,0 +1,35 @@
+{
+  "core_bytes": 2033,
+  "reference_byte_roundtrips": 65793,
+  "cli_text_roundtrips": 6,
+  "horn_models": 128,
+  "maximum_chain": 64,
+  "sat_exhaustive_models": 512,
+  "sat_status": {
+    "sat": 95,
+    "unsat": 417
+  },
+  "sat_bound_cases": 2,
+  "graph_models": 128,
+  "shutdown_tests": [
+    {
+      "signal": "SIGTERM",
+      "returncode": -15,
+      "no_children_at_check": true,
+      "no_files_created": true
+    },
+    {
+      "signal": "SIGKILL",
+      "returncode": -9,
+      "no_children_at_check": true,
+      "no_files_created": true
+    }
+  ],
+  "runtime_trace": {
+    "status": "not verified",
+    "reason": "strace: test_ptrace_get_syscall_info: PTRACE_TRACEME: Operation not permitted\nstrace: ptrace(PTRACE_TRACEME, ...): Operation not permitted\nstrace: PTRACE_SETOPTIONS: Operation not permitted\nstrace: cleanup: waitpid(-1, __WALL): No child processes\n",
+    "trace_bytes": 0,
+    "direct_sat_example_passed": true
+  }
+}
+PASS: functional and observed shutdown checks; see runtime_trace status
