@@ -1,8 +1,8 @@
 name: D-Omega USIT verification
 on:
   push:
-    branches: [d-omega-st02-a]
-    paths: ['D-Omega/USIT.lean', 'D-Omega/ST02.lean', '.github/workflows/d-omega-usit.yml']
+    branches: [d-omega-st03-c]
+    paths: ['D-Omega/USIT.lean', 'D-Omega/ST02.lean', 'D-Omega/HAIT.lean', '.github/workflows/d-omega-usit.yml']
 permissions:
   contents: read
 jobs:
@@ -23,10 +23,11 @@ jobs:
         run: |
           set -euo pipefail
           lean --version
-          sha256sum D-Omega/USIT.lean
+          sha256sum D-Omega/USIT.lean D-Omega/ST02.lean D-Omega/HAIT.lean
           lean -DwarningAsError=true D-Omega/USIT.lean 2>&1 | tee /tmp/usit.log
           lean -DwarningAsError=true D-Omega/ST02.lean 2>&1 | tee -a /tmp/usit.log
-          for theorem in usit stopped_run terminal_run revoke_safe commit_requires; do
+          lean -DwarningAsError=true D-Omega/HAIT.lean 2>&1 | tee -a /tmp/usit.log
+          for theorem in usit stopped_run terminal_run revoke_safe commit_requires denied_stutter permitted_refinement hait; do
             grep -F "DOmega.$theorem'" /tmp/usit.log
           done
           if grep -E 'sorryAx' /tmp/usit.log; then exit 1; fi
