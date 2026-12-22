@@ -72,20 +72,32 @@ theorem local_grant (c : Cell) (op : Op) (h : c.consent = false) (h' : (localSte
   cases c with
   | mk b t => cases b <;> cases t <;> cases op <;> simp_all [localStep,clear]
 theorem step_safe (s : State n) (p : Principal) (a : Action n) (h : Safe s) : Safe (step s p a) := by
-  cases hz : s.stopped <;> cases hp : permit p a
-  · simpa [step,hz,hp] using h
-  · cases a with
-    | stop => simp [step,hz,hp,Safe,clear_safe,clear]
-    | local i op =>
-      simp only [step,hz,hp,Bool.not_true,Bool.or_false, Bool.false_eq_true, if_false]
-      constructor
-      · intro j
-        split
-        · exact local_safe _ _ (h.1 j)
-        · exact h.1 j
-      · simp
-  · simpa [step,hz,hp] using h
-  · simpa [step,hz,hp] using h
+  cases hz : s.stopped
+  · cases hp : permit p a
+    · rw [denied s p a hp]
+      exact h
+    · cases a with
+      | stop =>
+        have he : step s p Action.stop = ⟨true, fun i => clear (s.cell i)⟩ := by
+          simp [step, hz, hp]
+        rw [he]
+        exact ⟨fun i => clear_safe (s.cell i), fun _ i => rfl⟩
+      | «local» i op =>
+        have he : step s p (Action.local i op) =
+            ⟨s.stopped, fun j => if j = i then localStep (s.cell j) op else s.cell j⟩ := by
+          simp [step, hz, hp]
+        rw [he]
+        constructor
+        · intro j
+          change SafeCell (if j = i then localStep (s.cell j) op else s.cell j)
+          split
+          · exact local_safe _ _ (h.1 j)
+          · exact h.1 j
+        · intro hs
+          change s.stopped = true at hs
+          simp [hz] at hs
+  · rw [stopped s p a hz]
+    exact h
 
 def run (s : State n) (xs : List (Principal × Action n)) : State n :=
   match xs with
