@@ -1,8 +1,8 @@
 name: D-Omega USIT verification
 on:
   push:
-    branches: [d-omega-st04-c]
-    paths: ['D-Omega/USIT.lean', 'D-Omega/ST02.lean', 'D-Omega/HAIT.lean', 'D-Omega/SAIT.lean', '.github/workflows/d-omega-usit.yml']
+    branches: [d-omega-st04-i]
+    paths: ['D-Omega/USIT.lean', 'D-Omega/ST02.lean', 'D-Omega/HAIT.lean', 'D-Omega/SAIT.lean', 'D-Omega/APR.lean', '.github/workflows/d-omega-usit.yml']
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           lean --version
-          sha256sum D-Omega/USIT.lean D-Omega/ST02.lean D-Omega/HAIT.lean D-Omega/SAIT.lean
+          sha256sum D-Omega/USIT.lean D-Omega/ST02.lean D-Omega/HAIT.lean D-Omega/SAIT.lean D-Omega/APR.lean
           lean -DwarningAsError=true D-Omega/USIT.lean 2>&1 | tee /tmp/usit.log
           lean -DwarningAsError=true D-Omega/ST02.lean 2>&1 | tee -a /tmp/usit.log
           lean -DwarningAsError=true D-Omega/HAIT.lean 2>&1 | tee -a /tmp/usit.log
@@ -35,5 +35,13 @@ jobs:
           done
           for theorem in usit stopped_run terminal_run revoke_safe commit_requires denied_stutter permitted_refinement hstep_safe hrun_safe hait; do
             grep -F "DOmega.$theorem'" /tmp/usit.log
+          done
+          cd D-Omega
+          export LEAN_PATH="$PWD"
+          lean -DwarningAsError=true -o HAIT.olean HAIT.lean 2>&1 | tee -a /tmp/usit.log
+          lean -DwarningAsError=true -o SAIT.olean SAIT.lean 2>&1 | tee -a /tmp/usit.log
+          lean -DwarningAsError=true APR.lean 2>&1 | tee -a /tmp/usit.log
+          for theorem in initial_project stutter other_task single_step sequence; do
+            grep -F "APR.$theorem'" /tmp/usit.log
           done
           if grep -E 'sorryAx' /tmp/usit.log; then exit 1; fi
