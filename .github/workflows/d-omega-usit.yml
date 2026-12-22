@@ -24,6 +24,6 @@ jobs:
           set -euo pipefail
           lean --version
           sha256sum D-Omega/USIT.lean
-          lean --wfail D-Omega/USIT.lean | tee /tmp/usit.log
+          lean -DwarningAsError=true D-Omega/USIT.lean 2>&1 | tee /tmp/usit.log
           grep -F 'DOmega.usit' /tmp/usit.log
           if grep -E 'sorryAx' /tmp/usit.log; then exit 1; fi
