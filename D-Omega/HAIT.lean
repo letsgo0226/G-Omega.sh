@@ -154,5 +154,7 @@ theorem hait (n : Nat) (xs : List (Principal × Action n)) :
 
 #print axioms denied_stutter
 #print axioms permitted_refinement
+#print axioms hstep_safe
+#print axioms hrun_safe
 #print axioms hait
 end DOmega
