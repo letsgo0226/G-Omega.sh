@@ -70,6 +70,10 @@ theorem terminal_step (s : State n) (a : Action n) (i : Fin n)
   rcases h with h | h <;> cases a <;>
     simp [step, cancel, h] <;> split <;> simp_all <;>
     split <;> simp_all
+  all_goals
+    intro e
+    subst_vars
+    simp_all
 
 theorem terminal_run (s : State n) (as : List (Action n)) (i : Fin n)
     (h : s.task i = .done ∨ s.task i = .cancelled) :
