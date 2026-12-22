@@ -38,6 +38,7 @@ theorem initial_safe (n : Nat) : Safe (initial n) := by
 theorem step_safe (s : State n) (a : Action n) (h : Safe s) : Safe (step s a) := by
   cases hz : s.stopped <;> cases hc : s.consent <;> cases a <;>
     simp_all [step, Safe, cancel_safe]
+  all_goals split <;> simp_all
 
 def run (s : State n) (as : List (Action n)) : State n :=
   match as with
