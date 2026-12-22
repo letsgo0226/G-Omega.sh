@@ -1,0 +1,29 @@
+name: D-Omega USIT verification
+on:
+  push:
+    branches: [d-omega-st01-h]
+    paths: ['D-Omega/USIT.lean', '.github/workflows/d-omega-usit.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install versioned Lean release
+        run: |
+          curl --fail --location --silent --show-error https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.19.0-linux/bin >> "$GITHUB_PATH"
+      - name: Compile and inspect axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          sha256sum D-Omega/USIT.lean
+          lean --wfail D-Omega/USIT.lean | tee /tmp/usit.log
+          grep -F 'DOmega.usit' /tmp/usit.log
+          if grep -E 'sorryAx' /tmp/usit.log; then exit 1; fi
