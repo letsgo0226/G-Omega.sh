@@ -1,8 +1,8 @@
 name: D-Omega USIT verification
 on:
   push:
-    branches: [d-omega-st03-c]
-    paths: ['D-Omega/USIT.lean', 'D-Omega/ST02.lean', 'D-Omega/HAIT.lean', '.github/workflows/d-omega-usit.yml']
+    branches: [d-omega-st04-c]
+    paths: ['D-Omega/USIT.lean', 'D-Omega/ST02.lean', 'D-Omega/HAIT.lean', 'D-Omega/SAIT.lean', '.github/workflows/d-omega-usit.yml']
 permissions:
   contents: read
 jobs:
@@ -23,10 +23,16 @@ jobs:
         run: |
           set -euo pipefail
           lean --version
-          sha256sum D-Omega/USIT.lean D-Omega/ST02.lean D-Omega/HAIT.lean
+          sha256sum D-Omega/USIT.lean D-Omega/ST02.lean D-Omega/HAIT.lean D-Omega/SAIT.lean
           lean -DwarningAsError=true D-Omega/USIT.lean 2>&1 | tee /tmp/usit.log
           lean -DwarningAsError=true D-Omega/ST02.lean 2>&1 | tee -a /tmp/usit.log
           lean -DwarningAsError=true D-Omega/HAIT.lean 2>&1 | tee -a /tmp/usit.log
+          cp D-Omega/SAIT.lean /tmp/SAITAudit.lean
+          printf '\n%s\n' '#print axioms SAIT.clear_safe' '#print axioms SAIT.local_safe' '#print axioms SAIT.denied' '#print axioms SAIT.stopped' '#print axioms SAIT.isolation' '#print axioms SAIT.revoke_isolation' '#print axioms SAIT.local_terminal' '#print axioms SAIT.local_commit' '#print axioms SAIT.local_grant' '#print axioms SAIT.step_safe' '#print axioms SAIT.run_safe' '#print axioms SAIT.sait' >> /tmp/SAITAudit.lean
+          lean -DwarningAsError=true /tmp/SAITAudit.lean 2>&1 | tee -a /tmp/usit.log
+          for theorem in clear_safe local_safe denied stopped isolation revoke_isolation local_terminal local_commit local_grant step_safe run_safe sait; do
+            grep -F "SAIT.$theorem'" /tmp/usit.log
+          done
           for theorem in usit stopped_run terminal_run revoke_safe commit_requires denied_stutter permitted_refinement hstep_safe hrun_safe hait; do
             grep -F "DOmega.$theorem'" /tmp/usit.log
           done
