@@ -27,7 +27,7 @@ jobs:
           lean -DwarningAsError=true D-Omega/USIT.lean 2>&1 | tee /tmp/usit.log
           lean -DwarningAsError=true D-Omega/ST02.lean 2>&1 | tee -a /tmp/usit.log
           lean -DwarningAsError=true D-Omega/HAIT.lean 2>&1 | tee -a /tmp/usit.log
-          for theorem in usit stopped_run terminal_run revoke_safe commit_requires denied_stutter permitted_refinement hait; do
+          for theorem in usit stopped_run terminal_run revoke_safe commit_requires denied_stutter permitted_refinement hstep_safe hrun_safe hait; do
             grep -F "DOmega.$theorem'" /tmp/usit.log
           done
           if grep -E 'sorryAx' /tmp/usit.log; then exit 1; fi
