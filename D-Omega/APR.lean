@@ -33,6 +33,14 @@ theorem other_task (s : SAIT.State n) (p : SAIT.Principal) (i j : Fin n) (op : S
     split <;> rfl
   simp [project, hc, hz]
 
+private theorem finOneZero (k : Fin 1) : k = 0 := by
+  apply Fin.ext
+  have h := k.isLt
+  change k.val = 0
+  omega
+
+#print axioms finOneZero
+
 theorem single_step (s : SAIT.State n) (p : SAIT.Principal) (a : SAIT.Action n) (i : Fin n) :
     project (SAIT.step s p a) i = advance (project s i) (principal p) (translate i a) := by
   cases a with
@@ -47,7 +55,7 @@ theorem single_step (s : SAIT.State n) (p : SAIT.Principal) (a : SAIT.Action n) 
         cases ht : (s.cell i).phase <;> cases p <;> cases op <;>
         simp [project, advance, translate, principal, SAIT.step, SAIT.permit, SAIT.localStep,
           SAIT.clear, DOmega.hstep, DOmega.permit, DOmega.step, DOmega.cancel, phase, hz, hc, ht]
-      all_goals congr 1 <;> funext k <;> have hk : k = (0 : Fin 1) := Fin.eq_zero k <;> simp [hk]
+      all_goals congr 1 <;> funext k <;> have hk : k = (0 : Fin 1) := finOneZero k <;> simp [hk]
     · rw [other_task s p i j op h]
       simp [translate, h, advance]
 
