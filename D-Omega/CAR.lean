@@ -29,9 +29,7 @@ theorem decode_encode (s : SAIT.State n) : decode (encode s) = s := by
   cases s with
   | mk z cells =>
     simp only [decode, encode, APR.project, unphase_phase]
-    congr 1
-    funext i
-    cases cells i <;> rfl
+
 
 theorem encode_decode (f : Family n) (h : compatible f) : encode (decode f) = f := by
   rcases f with ⟨z, p⟩
@@ -51,7 +49,7 @@ theorem encode_decode (f : Family n) (h : compatible f) : encode (decode f) = f 
 theorem encode_injective (s t : SAIT.State n) (h : encode s = encode t) : s = t := by
   rw [← decode_encode s, ← decode_encode t, h]
 
-theorem compatible_bijection (f : Family n) (h : compatible f) : ∃! s : SAIT.State n, encode s = f := by
+theorem compatible_bijection (f : Family n) (h : compatible f) : ∃ s : SAIT.State n, encode s = f ∧ ∀ t : SAIT.State n, encode t = f → t = s := by
   refine ⟨decode f, encode_decode f h, ?_⟩
   intro s hs
   exact encode_injective s (decode f) (hs.trans (encode_decode f h).symm)
