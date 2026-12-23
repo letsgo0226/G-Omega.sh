@@ -40,7 +40,8 @@ theorem tagged_stops (i : Fin n) (xs : List OpEvent) : CER.stops (tagged i xs) =
 theorem block_stops (is : List (Fin n)) (f : Fin n → List OpEvent) : CER.stops (block is f) = [] := by
   induction is with
   | nil => rfl
-  | cons i is ih => simp [block, stops_append, tagged_stops] at ih ⊢
+  | cons i is ih =>
+    simp [block, stops_append, tagged_stops] at ih ⊢
     exact ih
 
 theorem merge_stops (is : List (Fin n)) (fs : List (Fin n → List OpEvent)) (bs : List SAIT.Principal)
@@ -111,23 +112,38 @@ def localMerge (i : Fin n) : List (Fin n → List OpEvent) → List SAIT.Princip
 def indices (n : Nat) : List (Fin n) := List.ofFn id
 
 theorem indices_once (i : Fin n) : (indices n).filter (fun j => j == i) = [i] := by
-  have hn : (indices n).Nodup := by
-    simp [indices, List.nodup_ofFn]
-  have hm : i ∈ indices n := by simp [indices, List.mem_ofFn]
-  induction (indices n) with
-  | nil => simp at hm
-  | cons j js ih =>
-    have h := List.nodup_cons.mp hn
-    by_cases e : j = i
-    · subst j
-      have hz : js.filter (fun j => j == i) = [] := by
-        apply List.filter_eq_nil_iff.mpr
-        intro a ha
-        have ne : a ≠ i := fun eq => h.1 (eq ▸ ha)
-        simp [ne]
-      simp [hz]
-    · have hm' : i ∈ js := by simpa [Ne.symm e] using hm
-      simp [e, ih h.2 hm']
+  have aux : ∀ (m : Nat) (f : Fin m → Fin n) (k : Fin m),
+      (∀ a b, f a = f b → a = b) →
+      (List.ofFn f).filter (fun j => j == f k) = [f k] := by
+    intro m
+    induction m with
+    | zero =>
+      intro f k hf
+      exact Fin.elim0 k
+    | succ m ih =>
+      intro f k hf
+      refine Fin.cases ?_ (fun t => ?_) k
+      · have hz : (List.ofFn (fun j : Fin m => f j.succ)).filter
+            (fun j => j == f 0) = [] := by
+          apply List.filter_eq_nil_iff.mpr
+          intro a ha
+          obtain ⟨j, hj⟩ := List.mem_ofFn.mp ha
+          have hne : a ≠ f 0 := by
+            intro e
+            have he : j.succ = (0 : Fin (m+1)) := hf _ _ (hj.trans e)
+            exact Fin.succ_ne_zero j he
+          simp [hne]
+        simp [List.ofFn_succ, hz]
+      · have hne : f 0 ≠ f t.succ := by
+          intro e
+          exact Fin.succ_ne_zero t (hf _ _ e.symm)
+        have ht := ih (fun j : Fin m => f j.succ) t
+          (fun a b e => Fin.ext (by
+            have he := congrArg Fin.val (hf _ _ e)
+            simp at he
+            omega))
+        simp [List.ofFn_succ, hne, ht]
+  exact aux n id i (fun _ _ h => h)
 
 theorem compact_append (xs ys : List CER.Local) :
     CER.compact (xs ++ ys) = CER.compact xs ++ CER.compact ys := by
