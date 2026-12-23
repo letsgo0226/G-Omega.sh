@@ -16,7 +16,7 @@ def block (is : List (Fin n)) (f : Fin n → List OpEvent) : List (Event n) :=
 
 def merge (is : List (Fin n)) : List (Fin n → List OpEvent) → List SAIT.Principal → List (Event n)
   | [], _ => []
-  | f::fs, [] => block is f
+  | f::_, [] => block is f
   | f::fs, p::ps => block is f ++ [(p,.stop)] ++ merge is fs ps
 
 def valid (fs : List (Fin n → List OpEvent)) (bs : List SAIT.Principal) : Prop :=
@@ -34,12 +34,14 @@ theorem tagged_stops (i : Fin n) (xs : List OpEvent) : CER.stops (tagged i xs) =
   | nil => rfl
   | cons x xs ih =>
     rcases x with ⟨p,o⟩
-    simp [tagged, CER.stops, ih]
+    simp [tagged, CER.stops] at ih ⊢
+    exact ih
 
 theorem block_stops (is : List (Fin n)) (f : Fin n → List OpEvent) : CER.stops (block is f) = [] := by
   induction is with
   | nil => rfl
-  | cons i is ih => simp [block, stops_append, tagged_stops, ih]
+  | cons i is ih => simp [block, stops_append, tagged_stops] at ih ⊢
+    exact ih
 
 theorem merge_stops (is : List (Fin n)) (fs : List (Fin n → List OpEvent)) (bs : List SAIT.Principal)
     (h : valid fs bs) : CER.stops (merge is fs bs) = bs := by
@@ -103,13 +105,29 @@ def localBlock (xs : List OpEvent) : List CER.Local :=
 
 def localMerge (i : Fin n) : List (Fin n → List OpEvent) → List SAIT.Principal → List CER.Local
   | [], _ => []
-  | f::fs, [] => localBlock (f i)
+  | f::_, [] => localBlock (f i)
   | f::fs, p::ps => localBlock (f i) ++ [(APR.principal p, some .stop)] ++ localMerge i fs ps
 
 def indices (n : Nat) : List (Fin n) := List.ofFn id
 
 theorem indices_once (i : Fin n) : (indices n).filter (fun j => j == i) = [i] := by
-  simp [indices, List.filter_eq_cons_iff, List.mem_ofFn]
+  have hn : (indices n).Nodup := by
+    simp [indices, List.nodup_ofFn]
+  have hm : i ∈ indices n := by simp [indices, List.mem_ofFn]
+  induction (indices n) with
+  | nil => simp at hm
+  | cons j js ih =>
+    have h := List.nodup_cons.mp hn
+    by_cases e : j = i
+    · subst j
+      have hz : js.filter (fun j => j == i) = [] := by
+        apply List.filter_eq_nil_iff.mpr
+        intro a ha
+        have ne : a ≠ i := fun eq => h.1 (eq ▸ ha)
+        simp [ne]
+      simp [hz]
+    · have hm' : i ∈ js := by simpa [Ne.symm e] using hm
+      simp [e, ih h.2 hm']
 
 theorem compact_append (xs ys : List CER.Local) :
     CER.compact (xs ++ ys) = CER.compact xs ++ CER.compact ys := by
@@ -140,20 +158,27 @@ theorem block_projection (is : List (Fin n)) (i : Fin n) (f : Fin n → List OpE
   | cons j js ih =>
     by_cases h : i = j
     · subst j
-      simp [block, projection_append, tagged_projection, ih]
+      simp [block, projection_append, tagged_projection] at ih ⊢
+      exact ih
     · have h' : j ≠ i := Ne.symm h
-      simp [block, projection_append, tagged_projection, h, h', ih]
+      simp [block, projection_append, tagged_projection, h, h'] at ih ⊢
+      exact ih
 
 theorem merge_projection (is : List (Fin n)) (i : Fin n)
     (hi : is.filter (fun j => j == i) = [i])
     (fs : List (Fin n → List OpEvent)) (bs : List SAIT.Principal) :
     CER.projection i (merge is fs bs) = localMerge i fs bs := by
   induction bs generalizing fs with
-  | nil => cases fs <;> simp [merge, localMerge, block_projection, hi, CER.projection, APR.mapped, CER.compact]
+  | nil =>
+    cases fs with
+    | nil => rfl
+    | cons f fs => simp [merge, localMerge, block_projection, hi]
   | cons p ps ih =>
     cases fs with
     | nil => rfl
-    | cons f fs => simp [merge, localMerge, projection_append, block_projection, hi, ih, CER.projection, APR.mapped, APR.translate, CER.compact]
+    | cons f fs =>
+      have hs : CER.projection i [(p, SAIT.Action.stop)] = [(APR.principal p, some .stop)] := by rfl
+      simp only [merge, localMerge, projection_append, block_projection, hi, List.flatMap_cons, List.flatMap_nil, List.append_nil, hs, ih]
 
 def segmentedCompatible (fs : List (Fin n → List OpEvent)) (bs : List SAIT.Principal)
     (ls : Fin n → List CER.Local) : Prop :=
