@@ -76,7 +76,8 @@ theorem local_commute (s : SAIT.State n) (p q : SAIT.Principal) (i j : Fin n)
   apply Prod.ext
   · simp [CAR.encode, CDR.stop_step, CDR.stopBit]
   · funext k
-    change APR.project (SAIT.step (SAIT.step s p (.local i a)) q (.local j b)) k = _
+    change APR.project (SAIT.step (SAIT.step s p (.local i a)) q (.local j b)) k =
+      APR.project (SAIT.step (SAIT.step s q (.local j b)) p (.local i a)) k
     by_cases hi : k = i
     · subst k
       rw [APR.other_task _ q i j b h, APR.single_step s p (.local i a) i,
@@ -84,9 +85,9 @@ theorem local_commute (s : SAIT.State n) (p q : SAIT.Principal) (i j : Fin n)
         APR.other_task s q i j b h]
     · by_cases hj : k = j
       · subst k
-        rw [APR.other_task _ p j i a hi, APR.single_step s q (.local j b) j,
+        rw [APR.other_task _ p j i a hi,
           APR.single_step (SAIT.step s p (.local i a)) q (.local j b) j,
-          APR.other_task s p j i a hi]
+          APR.other_task s p j i a hi, APR.single_step s q (.local j b) j]
       · rw [APR.other_task _ q k j b hj, APR.other_task s p k i a hi,
           APR.other_task _ p k i a hi, APR.other_task s q k j b hj]
 
