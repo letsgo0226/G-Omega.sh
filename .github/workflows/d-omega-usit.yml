@@ -2,7 +2,7 @@ name: D-Omega USIT verification
 on:
   push:
     branches: [d-omega-st07-c]
-    paths: ['D-Omega/USIT.lean', 'D-Omega/ST02.lean', 'D-Omega/HAIT.lean', 'D-Omega/SAIT.lean', 'D-Omega/APR.lean', 'D-Omega/CAR.lean', 'D-Omega/CDR.lean', '.github/workflows/d-omega-usit.yml']
+    paths: ['D-Omega/USIT.lean', 'D-Omega/ST02.lean', 'D-Omega/HAIT.lean', 'D-Omega/SAIT.lean', 'D-Omega/APR.lean', 'D-Omega/CAR.lean', 'D-Omega/CDR.lean', 'D-Omega/CER.lean', '.github/workflows/d-omega-usit.yml']
 permissions:
   contents: read
 jobs:
