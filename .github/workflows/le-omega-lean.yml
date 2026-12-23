@@ -1,0 +1,38 @@
+name: LE-Omega Lean verification
+on:
+  push:
+    branches: [le-omega-st01]
+    paths:
+      - 'research/LE-Omega/**'
+      - '.github/workflows/le-omega-lean.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.19.0
+      - name: Compile and report axioms
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          sha256sum research/LE-Omega/ST07.lean
+          lean -DwarningAsError=true research/LE-Omega/ST07.lean | tee /tmp/le-axioms.txt
+          python3 - <<'PY'
+          import re
+          s=open('/tmp/le-axioms.txt').read()
+          names=['factive','nested_factive','court_knows','defendant_knows','defendant_b_not_knows','court_not_nested','court_not_nested_negative']
+          for n in names:
+              m=re.search(r"'LegalEpistemology\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m, n
+              assert set(x.strip() for x in (m.group(1) or '').split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, n
+          print('Seven axiom reports checked')
+          PY
