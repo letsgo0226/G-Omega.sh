@@ -1,8 +1,8 @@
 name: D-Omega USIT verification
 on:
   push:
-    branches: [d-omega-st04-i]
-    paths: ['D-Omega/USIT.lean', 'D-Omega/ST02.lean', 'D-Omega/HAIT.lean', 'D-Omega/SAIT.lean', 'D-Omega/APR.lean', '.github/workflows/d-omega-usit.yml']
+    branches: [d-omega-st05-c]
+    paths: ['D-Omega/USIT.lean', 'D-Omega/ST02.lean', 'D-Omega/HAIT.lean', 'D-Omega/SAIT.lean', 'D-Omega/APR.lean', 'D-Omega/CAR.lean', '.github/workflows/d-omega-usit.yml']
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           lean --version
-          sha256sum D-Omega/USIT.lean D-Omega/ST02.lean D-Omega/HAIT.lean D-Omega/SAIT.lean D-Omega/APR.lean
+          sha256sum D-Omega/USIT.lean D-Omega/ST02.lean D-Omega/HAIT.lean D-Omega/SAIT.lean D-Omega/APR.lean D-Omega/CAR.lean
           lean -DwarningAsError=true D-Omega/USIT.lean 2>&1 | tee /tmp/usit.log
           lean -DwarningAsError=true D-Omega/ST02.lean 2>&1 | tee -a /tmp/usit.log
           lean -DwarningAsError=true D-Omega/HAIT.lean 2>&1 | tee -a /tmp/usit.log
@@ -40,8 +40,38 @@ jobs:
           export LEAN_PATH="$PWD"
           lean -DwarningAsError=true -o HAIT.olean HAIT.lean 2>&1 | tee -a /tmp/usit.log
           lean -DwarningAsError=true -o SAIT.olean SAIT.lean 2>&1 | tee -a /tmp/usit.log
-          lean -DwarningAsError=true APR.lean 2>&1 | tee -a /tmp/usit.log
+          lean -DwarningAsError=true -o APR.olean APR.lean 2>&1 | tee -a /tmp/usit.log
           for theorem in initial_project stutter other_task single_step sequence; do
             grep -F "APR.$theorem'" /tmp/usit.log
           done
-          if grep -E 'sorryAx' /tmp/usit.log; then exit 1; fi
+          lean -DwarningAsError=true CAR.lean 2>&1 | tee -a /tmp/usit.log
+          python3 - <<'PY'
+          import re
+          expected = {
+              'DOmega': 'usit stopped_run terminal_run revoke_safe commit_requires denied_stutter permitted_refinement hstep_safe hrun_safe hait',
+              'SAIT': 'clear_safe local_safe denied stopped isolation revoke_isolation local_terminal local_commit local_grant step_safe run_safe sait',
+              'APR': 'initial_project stutter other_task single_step sequence finOneZero',
+              'CAR': 'unphase_phase phase_unphase finOne encode_compatible decode_encode encode_decode encode_injective compatible_bijection projection_injective_nonempty zero_counterexample safe_iff',
+          }
+          wanted = {ns+'.'+name for ns, names in expected.items() for name in names.split()}
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          seen = set()
+          for line in open('/tmp/usit.log'):
+              m = re.fullmatch(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line.strip())
+              if not m:
+                  continue
+              name, axioms = m.groups()
+              if name.endswith('.APR.finOneZero'):
+                  name = 'APR.finOneZero'
+              if name == 'finOneZero':
+                  name = 'APR.finOneZero'
+              deps = {x.strip() for x in (axioms or '').split(',') if x.strip()}
+              if not deps <= allowed:
+                  raise SystemExit(f'Unexpected axioms: {name}: {deps-allowed}')
+              seen.add(name)
+          if wanted-seen:
+              raise SystemExit(f'Missing audit records: {sorted(wanted-seen)}')
+          if 'sorryAx' in open('/tmp/usit.log').read():
+              raise SystemExit('sorryAx detected')
+          print(f'Axiom allowlist passed: {len(wanted)} named proofs')
+          PY
