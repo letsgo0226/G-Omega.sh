@@ -19,6 +19,8 @@ def liftRun (f : CAR.Family n) : List (SAIT.Principal × SAIT.Action n) → CAR.
 theorem stop_step (s : SAIT.State n) (p : SAIT.Principal) (a : SAIT.Action n) :
     (SAIT.step s p a).stopped = stopBit s.stopped p a := by
   cases a <;> cases p <;> cases hz : s.stopped <;> simp [SAIT.step, SAIT.permit, stopBit, hz]
+  all_goals rename_i op
+  all_goals cases op <;> simp [SAIT.permit, hz]
 
 theorem step_commute (s : SAIT.State n) (p : SAIT.Principal) (a : SAIT.Action n) :
     liftStep (CAR.encode s) p a = CAR.encode (SAIT.step s p a) := by
