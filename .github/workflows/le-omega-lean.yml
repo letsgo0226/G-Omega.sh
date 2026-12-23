@@ -24,8 +24,9 @@ jobs:
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           lean --version
-          sha256sum research/LE-Omega/ST07.lean
+          sha256sum research/LE-Omega/ST07.lean research/LE-Omega/ST08.lean
           lean -DwarningAsError=true research/LE-Omega/ST07.lean | tee /tmp/le-axioms.txt
+          lean -DwarningAsError=true research/LE-Omega/ST08.lean | tee -a /tmp/le-axioms.txt
           python3 - <<'PY'
           import re
           s=open('/tmp/le-axioms.txt').read()
@@ -34,5 +35,9 @@ jobs:
               m=re.search(r"'LegalEpistemology\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
               assert m, n
               assert set(x.strip() for x in (m.group(1) or '').split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, n
-          print('Seven axiom reports checked')
+          for n in ['conjunction','alternative_blocks','testimony_bridge','earlier_alternative','intent_required']:
+              m=re.search(r"'LE08\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m, n
+              assert set(x.strip() for x in (m.group(1) or '').split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, n
+          print('Twelve axiom reports checked')
           PY
