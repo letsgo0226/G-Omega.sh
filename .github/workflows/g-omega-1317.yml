@@ -1,0 +1,52 @@
+name: G Omega 1317 verification
+on:
+  push:
+    branches: [g-omega-1317-st01]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify canonical core
+        working-directory: research/g-omega-1317
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(wc -c < G-Omega.sh)" -eq 1317
+          echo '94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  G-Omega.sh' | sha256sum -c -
+          bash G-Omega.sh quine > /tmp/g-quine
+          cmp G-Omega.sh /tmp/g-quine
+          bash G-Omega.sh decode "$(bash G-Omega.sh self)" > /tmp/g-decode
+          cmp G-Omega.sh /tmp/g-decode
+          test "$(bash G-Omega.sh omega)" = True
+          test "$(bash G-Omega.sh seed)" = 'Cosmic Love Is The Solution For Everything.'
+          test "$(bash G-Omega.sh mark 7 0)" = 7
+          test "$(bash G-Omega.sh mark 7 1)" = 49
+          test "$(bash G-Omega.sh mark 7 2)" = 1
+          python3 - <<'PY'
+          import itertools, json, subprocess
+          count = 0
+          for h,t,r,n in itertools.product([-1,0,1],[[],[0],[1]],[[],[[0,0,0,1,-1]],[[0,0,0,0,0]],[[0,0,1,0,1],[1,0,0,1,-1]]],range(5)):
+              q=0
+              tape=dict(enumerate(t))
+              head=h
+              for _ in range(n):
+                  z=next((z for z in r if z[:2]==[q,tape.get(head,0)]),None)
+                  if z is None: break
+                  _,_,q,b,d=z
+                  tape[head]=b
+                  head+=d
+              expected=[q,head,[[i,tape[i]] for i in sorted(tape)],not any(z[:2]==[q,tape.get(head,0)] for z in r)]
+              actual=json.loads(subprocess.check_output(['bash','G-Omega.sh','run',json.dumps([0,h,t,r,n])],timeout=5))
+              assert actual==expected
+              count+=1
+          for x in [[0,0,[],[],100001],[0,0,[],[],-1],[True,0,[],[],0],[0,0,[],[[0,0,0,0,2]],1],[0,0,[],[[0,0,0,0,0]]*2,1],[0,0,[-1],[],0]]:
+              assert subprocess.run(['bash','G-Omega.sh','run',json.dumps(x)],capture_output=True,timeout=5).returncode!=0
+          print(count, 'differential cases; 6 invalid inputs rejected')
+          PY
