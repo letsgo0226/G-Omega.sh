@@ -1,0 +1,33 @@
+{
+  "schema":"UDA-offline-model-v0.1",
+  "expression":"D_x = Phi_x(G)",
+  "status":"CONDITIONAL_RESEARCH_CONJECTURE_NOT_PROVEN",
+  "core":"immutable 1317-byte G, SHA256 94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "request":["project","repository","branch","commit","operation","artifact_sha256","canonical_core_sha256","proposer","resource_limit","dependency_pins"],
+  "independent_evidence":["exact-scope task digest","grant scope and expiration","single-use nonce","independent review record","verified dependency artifact identities"],
+  "decision_states":["ADMITTED_OFFLINE_MODEL_ONLY","AUTHORIZATION_REQUIRED","INDEPENDENT_REVIEW_REQUIRED","DEPENDENCY_UNVERIFIED","UNRESOLVED_BINDING","RESOURCE_LIMIT","STOPPED","NO_ADMISSIBLE_TASK"],
+  "execution":false,
+  "allowed_model_operations":["OFFLINE_READ","OFFLINE_SIMULATE","OFFLINE_VERIFY","LOCAL_ARCHIVE"],
+  "max_tasks":64,
+  "max_units":100000,
+  "max_seconds_per_task":180,
+  "max_memory_mb":512,
+  "additional_cost_cents":0,
+  "candidate_dependencies":{
+    "G–Ω":[],
+    "D–Ω":["G–Ω"],
+    "T–Ω":["G–Ω"],
+    "UFB–Ω":["G–Ω","T–Ω"],
+    "M–Ω":["G–Ω"],
+    "V–Ω":["G–Ω"],
+    "UM–Ω":["G–Ω","M–Ω","V–Ω"],
+    "JEP–Ω":["G–Ω"],
+    "UPSC–Ω":["G–Ω"],
+    "PST–Ω":["G–Ω"],
+    "UFO":["G–Ω"],
+    "UPA":["G–Ω"],
+    "DARC-Net":["G–Ω"]
+  },
+  "dependency_note":"Candidate graph only, no cross-repo action or verified runtime compatibility. V silent prototype does not require M; full soundtrack does. UM MP4 silent research and MP3 music use distinct capabilities. Unresolved projects are blocked.",
+  "security_note":"Pure classifier/scheduler state transition; no module loading, filesystem execution, network, actual deployment, platform authorization or cryptographic signing. Grant/review/checkpoint trust comes from separately verified caller, not candidate itself. Registry has no power to grant anything."
+}

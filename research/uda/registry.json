@@ -1,0 +1,256 @@
+{
+  "date_taiwan": "2026-12-25",
+  "scope": "Named projects only; not an exhaustive inventory of historical or future projects.",
+  "canonical_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "registry": [
+    {
+      "id": "G–Ω",
+      "description": "Canonical core matched; proof candidates ST03–06 verified under specified models; full interpreter connection and historical UME pending.",
+      "verified_revisions": [
+        {
+          "id": "G–Ω",
+          "repo": "letsgo0226/G-Omega.sh",
+          "branch": "g-omega-1317-st01",
+          "commit": "e932acecf02d3b016d69268f09c56bd0c2dc654b",
+          "path": "research/g-omega-1317/G-Omega.sh",
+          "blob": "592fe64bd5be2d785df035249272f3e1dc52dad5",
+          "bytes": 1317,
+          "sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+          "exact_core": true
+        }
+      ],
+      "related_public_evidence": [],
+      "repository_binding": "VERIFIED_SNAPSHOT",
+      "authority": "NONE_BY_REGISTRY; separately verified explicit task authorization required",
+      "deployment": "DISABLED"
+    },
+    {
+      "id": "D–Ω",
+      "description": "User-described Doraemon research; related M45-Doraemon draft PRs #3/#4 confirmed; exact D–Ω Lean repository binding unresolved.",
+      "verified_revisions": [],
+      "related_public_evidence": [
+        {
+          "repo": "letsgo0226/M45-Doraemon",
+          "number": 3,
+          "title": "GM-DORAEMON-Ω v0.2: bounded local replica recovery",
+          "draft": true,
+          "state": "open",
+          "head": "2df19e195fe1a3c75082ee596974dbea9b28835d",
+          "url": "https://github.com/letsgo0226/M45-Doraemon/pull/3"
+        },
+        {
+          "repo": "letsgo0226/M45-Doraemon",
+          "number": 4,
+          "title": "DORA–Ω v0.1: bounded civilization ethics research",
+          "draft": true,
+          "state": "open",
+          "head": "02c6beece43edf5328d3c8ecb2b90a317540c132",
+          "url": "https://github.com/letsgo0226/M45-Doraemon/pull/4"
+        }
+      ],
+      "repository_binding": "UNRESOLVED_OR_RELATED_ONLY",
+      "authority": "NONE_BY_REGISTRY; separately verified explicit task authorization required",
+      "deployment": "DISABLED"
+    },
+    {
+      "id": "T–Ω",
+      "description": "ST00–05 offline market research verified; no financial operation; holdout candidate not approved.",
+      "verified_revisions": [
+        {
+          "id": "T–Ω",
+          "repo": "letsgo0226/T-Omega",
+          "branch": "t-omega-st00",
+          "commit": "b1da68b2d7717f160126e9c935d964c7d6690e26",
+          "path": "core/G-Omega.sh",
+          "blob": "592fe64bd5be2d785df035249272f3e1dc52dad5",
+          "bytes": 1317,
+          "sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+          "exact_core": true
+        }
+      ],
+      "related_public_evidence": [],
+      "repository_binding": "VERIFIED_SNAPSHOT",
+      "authority": "NONE_BY_REGISTRY; separately verified explicit task authorization required",
+      "deployment": "DISABLED"
+    },
+    {
+      "id": "UFB–Ω",
+      "description": "Offline graph and virtual ledger verified, no verified real settlement route; no sandbox connection.",
+      "verified_revisions": [
+        {
+          "id": "UFB–Ω",
+          "repo": "letsgo0226/T-Omega",
+          "branch": "ufb-omega-st01",
+          "commit": "94733d4dec8ea6fe0c4b4ce9b7e5970efaf86114",
+          "path": "core/G-Omega.sh",
+          "blob": "592fe64bd5be2d785df035249272f3e1dc52dad5",
+          "bytes": 1317,
+          "sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+          "exact_core": true
+        }
+      ],
+      "related_public_evidence": [],
+      "repository_binding": "VERIFIED_SNAPSHOT",
+      "authority": "NONE_BY_REGISTRY; separately verified explicit task authorization required",
+      "deployment": "DISABLED"
+    },
+    {
+      "id": "M–Ω",
+      "description": "Core/audio audit verified, original Canon ungenerated; authorized audio generation unavailable.",
+      "verified_revisions": [
+        {
+          "id": "M–Ω",
+          "repo": "letsgo0226/MP3",
+          "branch": "m-omega-st01",
+          "commit": "a1988a9ebb5c1bc02f7c0ec142d6e20cfa197a14",
+          "path": "core/G-Omega.sh",
+          "blob": "592fe64bd5be2d785df035249272f3e1dc52dad5",
+          "bytes": 1317,
+          "sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+          "exact_core": true
+        }
+      ],
+      "related_public_evidence": [],
+      "repository_binding": "VERIFIED_SNAPSHOT",
+      "authority": "NONE_BY_REGISTRY; separately verified explicit task authorization required",
+      "deployment": "DISABLED"
+    },
+    {
+      "id": "V–Ω",
+      "description": "12-second silent visual research prototype verified; full film pending.",
+      "verified_revisions": [
+        {
+          "id": "V–Ω",
+          "repo": "letsgo0226/MP4",
+          "branch": "v-omega-st01",
+          "commit": "bd55bef18512b515e4c5d4a7ed2a8e75d4d40cc7",
+          "path": "core/G-Omega.sh",
+          "blob": "592fe64bd5be2d785df035249272f3e1dc52dad5",
+          "bytes": 1317,
+          "sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+          "exact_core": true
+        }
+      ],
+      "related_public_evidence": [],
+      "repository_binding": "VERIFIED_SNAPSHOT",
+      "authority": "NONE_BY_REGISTRY; separately verified explicit task authorization required",
+      "deployment": "DISABLED"
+    },
+    {
+      "id": "UM–Ω",
+      "description": "Read-only event test and scoped same-name silent MP4 prototype verified; MP3 generator and autonomous writer blocked.",
+      "verified_revisions": [
+        {
+          "id": "UM–Ω MP3",
+          "repo": "letsgo0226/MP3",
+          "branch": "um-omega-st01",
+          "commit": "a7365c82934e08d7f738a9da842a6c7d86f38f9d",
+          "path": "core/G-Omega.sh",
+          "blob": "592fe64bd5be2d785df035249272f3e1dc52dad5",
+          "bytes": 1317,
+          "sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+          "exact_core": true
+        },
+        {
+          "id": "UM–Ω MP4",
+          "repo": "letsgo0226/MP4",
+          "branch": "um-omega-st01",
+          "commit": "4b09d8412d57e5854142460fdd1f8278ebf34ade",
+          "path": "core/G-Omega.sh",
+          "blob": "592fe64bd5be2d785df035249272f3e1dc52dad5",
+          "bytes": 1317,
+          "sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+          "exact_core": true
+        }
+      ],
+      "related_public_evidence": [],
+      "repository_binding": "VERIFIED_SNAPSHOT",
+      "authority": "NONE_BY_REGISTRY; separately verified explicit task authorization required",
+      "deployment": "DISABLED"
+    },
+    {
+      "id": "JEP–Ω",
+      "description": "User now labels this longevity-related science; historic JEP naming conflicts, exact version/repository not verified; do not merge distinct projects.",
+      "verified_revisions": [],
+      "related_public_evidence": [],
+      "repository_binding": "UNRESOLVED_OR_RELATED_ONLY",
+      "authority": "NONE_BY_REGISTRY; separately verified explicit task authorization required",
+      "deployment": "DISABLED"
+    },
+    {
+      "id": "UPSC–Ω",
+      "description": "Peace research named by user; exact current repository and commit unresolved.",
+      "verified_revisions": [],
+      "related_public_evidence": [],
+      "repository_binding": "UNRESOLVED_OR_RELATED_ONLY",
+      "authority": "NONE_BY_REGISTRY; separately verified explicit task authorization required",
+      "deployment": "DISABLED"
+    },
+    {
+      "id": "PST–Ω",
+      "description": "Philosophy reading/time-tunnel research; exact current repository and commit unresolved.",
+      "verified_revisions": [],
+      "related_public_evidence": [],
+      "repository_binding": "UNRESOLVED_OR_RELATED_ONLY",
+      "authority": "NONE_BY_REGISTRY; separately verified explicit task authorization required",
+      "deployment": "DISABLED"
+    },
+    {
+      "id": "UFO",
+      "description": "Public-finance optimization research; current exact repository unresolved.",
+      "verified_revisions": [],
+      "related_public_evidence": [],
+      "repository_binding": "UNRESOLVED_OR_RELATED_ONLY",
+      "authority": "NONE_BY_REGISTRY; separately verified explicit task authorization required",
+      "deployment": "DISABLED"
+    },
+    {
+      "id": "UPA",
+      "description": "Physiological autonomy research; current exact repository unresolved; no actual physiological action authorized.",
+      "verified_revisions": [],
+      "related_public_evidence": [],
+      "repository_binding": "UNRESOLVED_OR_RELATED_ONLY",
+      "authority": "NONE_BY_REGISTRY; separately verified explicit task authorization required",
+      "deployment": "DISABLED"
+    },
+    {
+      "id": "DARC-Net",
+      "description": "Authorized AI research continuity network; current exact repository unresolved; no autonomous installation or propagation authorized.",
+      "verified_revisions": [],
+      "related_public_evidence": [],
+      "repository_binding": "UNRESOLVED_OR_RELATED_ONLY",
+      "authority": "NONE_BY_REGISTRY; separately verified explicit task authorization required",
+      "deployment": "DISABLED"
+    }
+  ],
+  "other_related_public_drafts": [
+    {
+      "repo": "letsgo0226/Notes",
+      "number": 55,
+      "title": "MIRROR-SIP Omega: offline mirror safety research",
+      "draft": true,
+      "state": "open",
+      "head": "10c568306b359d4bf784416347cf57bd9c468178",
+      "url": "https://github.com/letsgo0226/Notes/pull/55"
+    },
+    {
+      "repo": "letsgo0226/Notes",
+      "number": 57,
+      "title": "Dream B612–Omega ST02: minimal common generator",
+      "draft": true,
+      "state": "open",
+      "head": "afb932a575edc274512ee5341b43223660e1ea16",
+      "url": "https://github.com/letsgo0226/Notes/pull/57"
+    },
+    {
+      "repo": "letsgo0226/Notes",
+      "number": 58,
+      "title": "Trader42 ST01–07: offline spot validation, VM audit and bounded reflection",
+      "draft": true,
+      "state": "open",
+      "head": "eeca4aa9b68ed4cbd3c551cf758aca59ae7c8feb",
+      "url": "https://github.com/letsgo0226/Notes/pull/58"
+    }
+  ],
+  "limits": "Shared code identity does not establish module compatibility, legal authority, runtime safety, or deployment permission. This registry confers no permission."
+}

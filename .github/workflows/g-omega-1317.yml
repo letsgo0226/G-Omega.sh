@@ -62,3 +62,12 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
           "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" -DwarningAsError=true research/g-omega-1317/formal/SentinelCandidate.lean | tee "$RUNNER_TEMP/sentinel-proof.log"
           if grep -q sorryAx "$RUNNER_TEMP/sentinel-proof.log"; then exit 1; fi
+      - name: Verify UDA offline admission and abstract Lean model
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/uda
+          sha256sum -c SHA256SUMS
+          python3 -I -m unittest discover -s tests -p 'test_uda.py' -v
+          "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" -DwarningAsError=true AdmissionModel.lean | tee "$RUNNER_TEMP/uda-proof.log"
+          if grep -q sorryAx "$RUNNER_TEMP/uda-proof.log"; then exit 1; fi

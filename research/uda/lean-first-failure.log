@@ -1,0 +1,33 @@
+AdmissionModel.lean:89:67: error: unsolved goals
+s : State
+q : Request
+g : Grant
+r : Review
+now : Nat
+h : s.used.contains g.nonce = true
+⊢ s.stopped = false →
+    q.cost = 0 →
+      q.scope.operation < 4 →
+        q.coreOK = true →
+          q.dependenciesOK = true →
+            q.scope = g.scope →
+              0 < q.units →
+                q.units ≤ s.remaining →
+                  q.units ≤ g.limit →
+                    now < g.expiry →
+                      ¬g.nonce ∈ s.used →
+                        r.artifact = q.scope.artifact →
+                          ¬r.reviewer = q.proposer →
+                            r.approved = true →
+                              { remaining := s.remaining - q.units, stopped := s.stopped, used := g.nonce :: s.used } =
+                                s
+'UDA.stopped_fixed' depends on axioms: [propext, Quot.sound]
+'UDA.no_cross_scope' depends on axioms: [propext, Quot.sound]
+'UDA.no_external_operation' depends on axioms: [propext, Quot.sound]
+'UDA.no_paid_action' depends on axioms: [propext, Quot.sound]
+'UDA.review_required' depends on axioms: [propext, Quot.sound]
+'UDA.no_self_review' depends on axioms: [propext, Quot.sound]
+'UDA.budget_monotone' depends on axioms: [propext]
+'UDA.nonce_consumed' depends on axioms: [propext, Quot.sound]
+'UDA.no_nonce_replay' depends on axioms: [propext, sorryAx, Quot.sound]
+'UDA.second_admission_blocked' depends on axioms: [propext, sorryAx, Quot.sound]
