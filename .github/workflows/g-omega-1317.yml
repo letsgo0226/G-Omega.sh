@@ -50,3 +50,15 @@ jobs:
               assert subprocess.run(['bash','G-Omega.sh','run',json.dumps(x)],capture_output=True,timeout=5).returncode!=0
           print(count, 'differential cases; 6 invalid inputs rejected')
           PY
+      - name: Independent canonical core regression
+        shell: bash
+        run: python3 research/g-omega-1317/independent/verify_1317.py
+      - name: Verify length-free sentinel proof (Lean 4.19.0)
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --max-time 120 -sS -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" -DwarningAsError=true research/g-omega-1317/formal/SentinelCandidate.lean | tee "$RUNNER_TEMP/sentinel-proof.log"
+          if grep -q sorryAx "$RUNNER_TEMP/sentinel-proof.log"; then exit 1; fi
