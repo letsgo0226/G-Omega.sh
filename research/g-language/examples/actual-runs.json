@@ -1,0 +1,146 @@
+{
+  "program_sha256": "8626183a57edd8c5786c275288549c18371a7f792aab52967f96d27380f2acc9",
+  "rule_count": 1938,
+  "ir": {
+    "schema": 1,
+    "bits": 3,
+    "slots": [
+      [
+        "int",
+        0
+      ],
+      [
+        "bool",
+        0
+      ],
+      [
+        "int",
+        1
+      ],
+      [
+        "int",
+        0
+      ]
+    ],
+    "inputs": {
+      "x": 0,
+      "flag": 1
+    },
+    "outputs": [
+      3
+    ],
+    "code": [
+      [
+        "branch",
+        1,
+        1,
+        3
+      ],
+      [
+        "bin",
+        "add",
+        0,
+        2,
+        0
+      ],
+      [
+        "jump",
+        4
+      ],
+      [
+        "bin",
+        "sub",
+        0,
+        2,
+        0
+      ],
+      [
+        "bin",
+        "add",
+        0,
+        2,
+        0
+      ],
+      [
+        "bin",
+        "add",
+        0,
+        2,
+        0
+      ],
+      [
+        "copy",
+        0,
+        3
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "inputs": {
+        "x": 3,
+        "flag": true
+      },
+      "output": [
+        6
+      ],
+      "final": {
+        "program": "8626183a57edd8c5786c275288549c18371a7f792aab52967f96d27380f2acc9",
+        "q": 7,
+        "h": 0,
+        "t": [
+          6,
+          1,
+          1,
+          6
+        ],
+        "remaining": 0,
+        "halted": true
+      }
+    },
+    {
+      "inputs": {
+        "x": 3,
+        "flag": false
+      },
+      "output": [
+        4
+      ],
+      "final": {
+        "program": "8626183a57edd8c5786c275288549c18371a7f792aab52967f96d27380f2acc9",
+        "q": 7,
+        "h": 0,
+        "t": [
+          4,
+          0,
+          1,
+          4
+        ],
+        "remaining": 0,
+        "halted": true
+      }
+    },
+    {
+      "inputs": {
+        "x": 7,
+        "flag": true
+      },
+      "output": [
+        2
+      ],
+      "final": {
+        "program": "8626183a57edd8c5786c275288549c18371a7f792aab52967f96d27380f2acc9",
+        "q": 7,
+        "h": 0,
+        "t": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "remaining": 0,
+        "halted": true
+      }
+    }
+  ]
+}

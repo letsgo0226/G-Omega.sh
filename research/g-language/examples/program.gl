@@ -1,0 +1,12 @@
+def inc(a: int) -> int:
+    return a + 1
+
+x: int = input()
+flag: bool = input()
+if flag:
+    x = inc(x)
+else:
+    x = x - 1
+for _ in range(2):
+    x = inc(x)
+print(x)

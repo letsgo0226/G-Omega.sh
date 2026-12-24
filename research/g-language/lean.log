@@ -1,0 +1,11 @@
+'GLanguage.resume_composition' depends on axioms: [propext]
+'GLanguage.budget_decreases' depends on axioms: [propext, Quot.sound]
+'GLanguage.result_bounded' depends on axioms: [propext, Quot.sound]
+'GLanguage.dispatch_success' depends on axioms: [propext]
+'GLanguage.dispatch_fault' depends on axioms: [propext]
+'GLanguage.write_target' depends on axioms: [propext]
+'GLanguage.write_other' depends on axioms: [propext]
+'GLanguage.halt_fixed' does not depend on any axioms
+'GLanguage.fault_fixed' does not depend on any axioms
+'GLanguage.division_zero' does not depend on any axioms
+'GLanguage.modulo_zero' does not depend on any axioms
