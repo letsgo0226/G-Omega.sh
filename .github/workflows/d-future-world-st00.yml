@@ -1,0 +1,38 @@
+name: D-Omega bounded future research portfolio
+on:
+  push:
+    branches: [d-omega-future-world-st00]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify immutable G and historical UDA and portfolio
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/g-omega-1317
+          test "$(wc -c < G-Omega.sh)" -eq 1317
+          echo '94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  G-Omega.sh' | sha256sum -c -
+          bash G-Omega.sh quine > /tmp/d-future-g-quine
+          cmp G-Omega.sh /tmp/d-future-g-quine
+          cd ../uda
+          sha256sum -c SHA256SUMS
+          python3 -I -m unittest discover -s tests -v
+          cd ../d-future-world
+          sha256sum -c SHA256SUMS
+          python3 -I -m unittest discover -s tests -v
+      - name: Lean 4.19.0 abstract safety policies
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --max-time 120 -sS -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" -DwarningAsError=true research/d-future-world/FuturePolicy.lean | tee "$RUNNER_TEMP/d-future-proof.log"
+          if grep -q sorryAx "$RUNNER_TEMP/d-future-proof.log"; then exit 1; fi

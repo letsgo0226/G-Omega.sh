@@ -1,0 +1,16 @@
+test_candidate_no_authority (test_portfolio.Tests.test_candidate_no_authority) ... ok
+test_cost_core_unresolved (test_portfolio.Tests.test_cost_core_unresolved) ... ok
+test_domain_plan (test_portfolio.Tests.test_domain_plan) ... ok
+test_domain_replay (test_portfolio.Tests.test_domain_replay) ... ok
+test_independent_grid (test_portfolio.Tests.test_independent_grid) ... ok
+test_malformed (test_portfolio.Tests.test_malformed) ... ok
+test_real_actions (test_portfolio.Tests.test_real_actions) ... ok
+test_registry (test_portfolio.Tests.test_registry) ... ok
+test_replay_and_expiry (test_portfolio.Tests.test_replay_and_expiry) ... ok
+test_self_review (test_portfolio.Tests.test_self_review) ... ok
+test_stop_priority (test_portfolio.Tests.test_stop_priority) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.069s
+
+OK
