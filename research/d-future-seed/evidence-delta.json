@@ -1,0 +1,26 @@
+{
+  "scope": "public research evidence only, no private records or delegated permission",
+  "parent_portfolio": "158a553259630d5b3ea1844bbc63211060ef8649",
+  "canonical_g": {
+    "repo": "letsgo0226/G-Omega.sh",
+    "branch": "g-omega-1317-st01",
+    "commit": "94f355a4ca22394d3e0d8f138c21c1442f452c0c",
+    "path": "research/g-omega-1317/G-Omega.sh",
+    "bytes": 1317,
+    "blob": "592fe64bd5be2d785df035249272f3e1dc52dad5",
+    "sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a"
+  },
+  "new_verified_public_snapshot": {
+    "project": "R–Ω",
+    "repository": "letsgo0226/R-Omega",
+    "branch": "r-omega-st02-natural",
+    "commit": "31376dde50494ab773c6e57c84723b1d6a8debdb",
+    "path": "core/G-Omega.sh",
+    "exact_core_rechecked": true,
+    "ci_run": 51693153884,
+    "ci_conclusion_rechecked": "success",
+    "evidence_type": "ENGINEERING_PROTOTYPE",
+    "scope": "original fixture only, finite OCR and neural speech validation; actual iSH, naturalness/accent and arbitrary cloud inputs unverified",
+    "authority": "NONE_BY_REGISTRY"
+  }
+}

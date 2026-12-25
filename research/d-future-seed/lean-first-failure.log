@@ -1,0 +1,36 @@
+SeedTranslation.lean:34:4: error: unsolved goals
+case mk.h_2.ofNat.succ
+a : Int
+r : Rules
+q : Nat
+h : Int
+t : Tape
+x✝ : Option (Nat × Nat × Int)
+q✝ v✝ n✝ : Nat
+he : r q (t h) = some (q✝, v✝, Int.ofNat (n✝ + 1))
+⊢ { q := { q := q✝, h := h + Int.ofNat (n✝ + 1), tape := write t h v✝ }.q,
+      h := { q := q✝, h := h + Int.ofNat (n✝ + 1), tape := write t h v✝ }.h + a,
+      tape := shiftTape a { q := q✝, h := h + Int.ofNat (n✝ + 1), tape := write t h v✝ }.tape } =
+    { q := q✝, h := h + a + Int.ofNat (n✝ + 1), tape := write (shiftTape a t) (h + a) v✝ }
+
+case mk.h_2.negSucc
+a : Int
+r : Rules
+q : Nat
+h : Int
+t : Tape
+x✝ : Option (Nat × Nat × Int)
+q✝ v✝ a✝ : Nat
+he : r q (t h) = some (q✝, v✝, Int.negSucc a✝)
+⊢ { q := { q := q✝, h := h + Int.negSucc a✝, tape := write t h v✝ }.q,
+      h := { q := q✝, h := h + Int.negSucc a✝, tape := write t h v✝ }.h + a,
+      tape := shiftTape a { q := q✝, h := h + Int.negSucc a✝, tape := write t h v✝ }.tape } =
+    { q := q✝, h := h + a + Int.negSucc a✝, tape := write (shiftTape a t) (h + a) v✝ }
+'DSeed.shifted_read' depends on axioms: [propext]
+'DSeed.shifted_write' depends on axioms: [propext, Quot.sound]
+'DSeed.shifted_step' depends on axioms: [propext, sorryAx]
+'DSeed.shifted_halt' depends on axioms: [propext]
+'DSeed.shift_run' depends on axioms: [propext, sorryAx]
+'DSeed.run_concat' depends on axioms: [propext]
+'DSeed.halt_fixed' depends on axioms: [propext]
+'DSeed.total_budget_strict' depends on axioms: [propext, Quot.sound]

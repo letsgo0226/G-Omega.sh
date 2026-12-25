@@ -1,0 +1,22 @@
+test_deployment_block (test_claim.Tests.test_deployment_block) ... ok
+test_ethics_is_not_permission (test_claim.Tests.test_ethics_is_not_permission) ... ok
+test_formal_proof_not_physical (test_claim.Tests.test_formal_proof_not_physical) ... ok
+test_no_cross_category_upgrade (test_claim.Tests.test_no_cross_category_upgrade) ... ok
+test_no_infinite_claim (test_claim.Tests.test_no_infinite_claim) ... ok
+test_six_non_deployment_labels (test_claim.Tests.test_six_non_deployment_labels) ... ok
+test_budget_stop_checkpoint (test_seed.Tests.test_budget_stop_checkpoint) ... ok
+test_direct_differential (test_seed.Tests.test_direct_differential) ... ok
+test_godel_valid_utf8 (test_seed.Tests.test_godel_valid_utf8) ... ok
+test_invalid_rules (test_seed.Tests.test_invalid_rules) ... ok
+test_mark_not_primality (test_seed.Tests.test_mark_not_primality) ... ok
+test_negative_and_zero_counterexample (test_seed.Tests.test_negative_and_zero_counterexample) ... ok
+test_seven_contract (test_seed.Tests.test_seven_contract) ... ok
+test_signed_resume (test_seed.Tests.test_signed_resume) ... ok
+test_sparse_capacity (test_seed.Tests.test_sparse_capacity) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 12.705s
+
+OK
+128 independent exact raw G transition cases
+96 signed sparse semantic resume cases vs independent direct model

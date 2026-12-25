@@ -1,0 +1,8 @@
+'DSeed.shifted_read' depends on axioms: [propext]
+'DSeed.shifted_write' depends on axioms: [propext, Quot.sound]
+'DSeed.shifted_step' depends on axioms: [propext, Quot.sound]
+'DSeed.shifted_halt' depends on axioms: [propext]
+'DSeed.shift_run' depends on axioms: [propext, Quot.sound]
+'DSeed.run_concat' depends on axioms: [propext]
+'DSeed.halt_fixed' depends on axioms: [propext]
+'DSeed.total_budget_strict' depends on axioms: [propext, Quot.sound]

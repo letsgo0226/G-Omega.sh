@@ -1,0 +1,22 @@
+SeedTranslation.lean:33:13: error: unsolved goals
+case mk.some.mk.mk
+a : Int
+r : Rules
+q : Nat
+h : Int
+t : Tape
+q' v : Nat
+d : Int
+e : r q (t h) = some (q', v, d)
+⊢ { q := q', h := a + (h + d), tape := write (shiftTape a t) (a + h) v } =
+    match r q (shiftTape a t (a + h)) with
+    | none => { q := q, h := a + h, tape := shiftTape a t }
+    | some (q, v, d) => { q := q, h := a + (h + d), tape := write (shiftTape a t) (a + h) v }
+'DSeed.shifted_read' depends on axioms: [propext]
+'DSeed.shifted_write' depends on axioms: [propext, Quot.sound]
+'DSeed.shifted_step' depends on axioms: [propext, sorryAx]
+'DSeed.shifted_halt' depends on axioms: [propext]
+'DSeed.shift_run' depends on axioms: [propext, sorryAx]
+'DSeed.run_concat' depends on axioms: [propext]
+'DSeed.halt_fixed' depends on axioms: [propext]
+'DSeed.total_budget_strict' depends on axioms: [propext, Quot.sound]

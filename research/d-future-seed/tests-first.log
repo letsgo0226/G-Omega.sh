@@ -1,0 +1,16 @@
+test_budget_stop_checkpoint (test_seed.Tests.test_budget_stop_checkpoint) ... ok
+test_direct_differential (test_seed.Tests.test_direct_differential) ... ok
+test_godel_valid_utf8 (test_seed.Tests.test_godel_valid_utf8) ... ok
+test_invalid_rules (test_seed.Tests.test_invalid_rules) ... ok
+test_mark_not_primality (test_seed.Tests.test_mark_not_primality) ... ok
+test_negative_and_zero_counterexample (test_seed.Tests.test_negative_and_zero_counterexample) ... ok
+test_seven_contract (test_seed.Tests.test_seven_contract) ... ok
+test_signed_resume (test_seed.Tests.test_signed_resume) ... ok
+test_sparse_capacity (test_seed.Tests.test_sparse_capacity) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 10.501s
+
+OK
+128 independent exact raw G transition cases
+96 signed sparse semantic resume cases vs independent direct model
